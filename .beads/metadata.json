@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "openthai2_1_for_openwhispr",
+  "project_id": "93ee53ff-f3c4-411d-a00c-051cd0becd4f"
+}
