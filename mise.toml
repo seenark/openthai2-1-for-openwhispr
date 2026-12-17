@@ -1,0 +1,4 @@
+[tools]
+"pipx:huggingface_hub" = "latest"
+python = "3.12.13"
+uv = "0.12.1"
