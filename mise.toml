@@ -2,3 +2,31 @@
 "pipx:huggingface_hub" = "latest"
 python = "3.12.13"
 uv = "0.12.1"
+
+[env]
+OPENTHAI_REPO = "iapp/OpenThai2.1-ASR-Streaming-20261202"
+OPENTHAI_REVISION = "b9952b8d557d3006dd7d7500f710845015508dd3"
+NEMO_COMMIT = "cf724ac337d1ebc7d0dda1e23fb80916f52927a5"
+TORCH_VERSION = "2.13.0"
+
+[tasks.setup]
+description = "Create .venv, install PyTorch/NeMo/server deps, download the OpenThai model"
+run = "scripts/setup.sh"
+
+[tasks.serve]
+description = "Run the OpenThai server on 127.0.0.1:18081 (CHINDA_DEVICE=mps by default, cpu to fall back)"
+dir = "openthai/serve"
+env = { CHINDA_PRELOAD = "1" }
+run = "CHINDA_DEVICE=${CHINDA_DEVICE:-mps} ../../.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 18081"
+
+[tasks.shim]
+description = "Run the Shim on 127.0.0.1:8765 (forwards to the OpenThai server on :18081)"
+run = "python shim/shim.py"
+
+[tasks.test]
+description = "Run the Shim tests"
+run = "python -m unittest discover -s shim -v"
+
+[tasks.run]
+description = "Run the OpenThai server and the Shim together in the foreground; Ctrl+C stops both"
+run = "scripts/run.sh"

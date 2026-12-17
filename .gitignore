@@ -8,3 +8,9 @@
 
 # CodeGraph index
 .codegraph/
+
+# OpenThai server env, model and serve code (downloaded by mise run setup)
+.venv/
+openthai/
+
+__pycache__/
